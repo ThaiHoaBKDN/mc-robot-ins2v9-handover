@@ -1,0 +1,21 @@
+# Run data and generated output (never upload)
+logs/
+backup/
+*.csv
+*.json
+run*.mat
+out*.mat
+
+# Simulink / MATLAB caches
+slprj/
+*.slxc
+*.slx.r20*
+*.asv
+*.autosave
+*.mexw64
+codegen/
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store

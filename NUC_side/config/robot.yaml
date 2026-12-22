@@ -1,0 +1,26 @@
+# MC robot (magnetic wall-climbing tracked robot) — runtime configuration
+# Phase 3a. Read by: src/common/zerokey_bridge.py, src/common/arduino_bridge.py,
+#                    tools/zk_battery_check.py, tools/zk_live_plot.py
+# Credentials live in config/secrets.yaml (git-ignored), NOT here.
+# If this file is missing/unreadable, each script falls back to its old hard-coded value and prints a warning.
+
+zerokey:
+  ecd_ip: <ECD_IP>          # set to the ZeroKey ECD IP on your network (redacted for handover)
+  rest_port: 5000              # REST API  http://<ecd_ip>:<rest_port>/v3/
+  hub_port: 33001              # SignalR   http://<ecd_ip>:<hub_port>/hubs/eventHub
+  target_mac: "<TAG_MAC>"   # mobile node on the robot (alt <TAG_MAC_ALT>)
+
+arduino:
+  port: /dev/serial/by-id/usb-Arduino_<SERIAL>-if00   # -> /dev/ttyACM0
+  baud: 115200
+  neutral: 1500                # PWM us
+
+# ---- documentation only (NOT read by any script in phase 3a) ----
+allocation:                    # allocate(V,W) = Simulink calc_pwm_v2 = heading_hold = zk_diag = firmware
+  P: 400
+  db: 47
+  eps: 20
+  turncap: 1
+
+ros:
+  domain_id: 63                # exported in ~/.bashrc and in launch/run_mc.sh
